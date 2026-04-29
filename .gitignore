@@ -1,0 +1,11 @@
+/vendor/
+
+.phpunit.result.cache
+
+.vscode/
+
+Thumbs.db
+Desktop.ini
+
+config/local.php
+*.local.php

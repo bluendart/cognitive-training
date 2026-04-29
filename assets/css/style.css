@@ -1,0 +1,1000 @@
+/* ===========================
+   ГЛОБАЛЬНЫЕ ПРАВИЛА
+   =========================== */
+
+/* Универсальный box‑sizing для удобства расчёта размеров */
+* {
+    box-sizing: border-box;
+}
+
+/* Базовые стили страницы */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;          /* светлый голубоватый фон */
+    color: #222;                  /* основной цвет текста */
+    line-height: 1.6;
+}
+
+/* Изображения по умолчанию блочные и не вылезают за контейнер */
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* ===========================
+   КОНТЕЙНЕР
+   =========================== */
+
+/* Центрированный контейнер с максимальной шириной 1180px и боковыми отступами */
+.container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===========================
+   ШАПКА (header)
+   =========================== */
+
+/* Липкая шапка с градиентом и тенью */
+.site-header {
+    background: linear-gradient(90deg, #1f3c88, #2952b3);
+    padding: 18px 0;
+    position: sticky;            /* прилипает к верху при прокрутке */
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* Внутренняя обёртка шапки: логотип слева, навигация справа */
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* Логотип (ссылка с белым жирным текстом) */
+.logo a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* ===========================
+   НАВИГАЦИЯ
+   =========================== */
+
+/* Горизонтальный список ссылок с возможностью переноса на мобильных */
+.nav {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+/* Отдельная ссылка в навигации */
+.nav a {
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 999px;        /* округлые края как у "таблетки" */
+    transition: 0.2s ease;
+}
+
+/* Легкое затемнение при наведении */
+.nav a:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+/* ===========================
+   ОСНОВНОЙ КОНТЕНТ
+   =========================== */
+
+/* Минимальная высота, чтобы футер был внизу, плюс внутренние отступы */
+.main-content {
+    min-height: 75vh;
+    padding: 0 20px 40px;
+}
+
+/* ===========================
+   ФУТЕР
+   =========================== */
+
+/* Футер с тем же градиентом, что и шапка */
+.site-footer {
+    background: linear-gradient(90deg, #1f3c88, #2952b3);
+    color: #fff;
+    padding: 24px 0;
+    margin-top: 50px;
+    text-align: center;
+}
+
+/* ===========================
+   КАРТОЧКИ (основной строительный блок)
+   =========================== */
+
+/* Белая карточка со скруглениями и тенью */
+.card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 26px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 30px rgba(18, 38, 63, 0.08);
+}
+
+/* ===========================
+   КНОПКИ
+   =========================== */
+
+/* Обычная кнопка (и HTML-элемент button) */
+.button,
+button {
+    display: inline-block;
+    background: #1f3c88;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.2s ease;
+    font-size: 15px;
+}
+
+/* Эффект при наведении: небольшой подъём и полупрозрачность */
+.button:hover,
+button:hover {
+    transform: translateY(-1px);
+    opacity: 0.95;
+}
+
+/* Вторичная кнопка – белая с рамкой и синим текстом */
+.button-secondary {
+    background: #fff;
+    color: #1f3c88;
+    border: 1px solid #1f3c88;
+}
+
+/* ===========================
+   ФОРМЫ
+   =========================== */
+
+/* Отступ между группами полей */
+.form-group {
+    margin-bottom: 16px;
+}
+
+/* Метки полей – жирный шрифт, блочное отображение */
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+/* Текстовые поля и текстовые области */
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cfd6e4;
+    border-radius: 10px;
+    background: #fff;
+}
+
+/* ===========================
+   СООБЩЕНИЯ (ошибки и успех)
+   =========================== */
+
+/* Красный блок для ошибок */
+.error {
+    background: #ffe3e3;
+    color: #9f1d1d;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+}
+
+/* Зелёный блок для успешных сообщений */
+.success {
+    background: #e4f8e9;
+    color: #16703b;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+}
+
+/* ===========================
+   СЕТКИ (для лэндинга и прочих секций)
+   =========================== */
+
+/* Авто‑подстраивающаяся сетка */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+/* ===========================
+   СЛАЙДЕР (главная страница)
+   =========================== */
+
+/* Обёртка слайдера с отрицательными полями для растягивания на всю ширину */
+.hero-slider {
+    margin: 0 -20px 40px;
+}
+
+/* Контейнер слайдов – относительное позиционирование, фиксированная высота */
+.slider {
+    position: relative;
+    height: 520px;
+    overflow: hidden;
+}
+
+/* Отдельный слайд – абсолютно позиционирован, занимает весь контейнер */
+.slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;                         /* скрыт по умолчанию */
+    transition: opacity 0.6s ease;      /* плавное появление */
+}
+
+/* Активный слайд – полностью видим */
+.slide.active {
+    opacity: 1;
+    z-index: 1;
+}
+
+/* Полупрозрачная маска поверх картинки для читаемости текста */
+.slide-overlay {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(11, 26, 70, 0.72), rgba(11, 26, 70, 0.36));
+    display: flex;
+    align-items: center;
+}
+
+/* Текстовый блок внутри слайда */
+.slide-content {
+    max-width: 760px;
+    color: #fff;
+    padding: 0 60px;
+}
+
+/* Заголовки в слайде */
+.slide-content h1,
+.slide-content h2 {
+    font-size: 42px;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+/* Описание в слайде */
+.slide-content p {
+    font-size: 18px;
+    max-width: 640px;
+}
+
+/* Кнопки "вперёд"/"назад" */
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.18);
+    border: none;
+    color: #fff;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+/* Позиционирование кнопки "назад" */
+.slider-btn.prev {
+    left: 20px;
+}
+
+/* Позиционирование кнопки "вперёд" */
+.slider-btn.next {
+    right: 20px;
+}
+
+/* ===========================
+   ЛЭНДИНГ – ОБЩИЕ СЕКЦИИ
+   =========================== */
+
+/* Вертикальный отступ между секциями */
+.landing-section {
+    margin-bottom: 42px;
+}
+
+/* Альтернативный фон для секции (чуть более заметный) */
+.alt-section {
+    padding: 14px 0;
+}
+
+/* Заголовок секции с выравниванием по центру */
+.section-heading {
+    text-align: center;
+    margin-bottom: 26px;
+}
+
+/* Основной заголовок секции */
+.section-heading h2 {
+    margin-bottom: 10px;
+    font-size: 34px;
+}
+
+/* ===========================
+   ДВУХКОЛОНОЧНЫЕ КОМПОНОВКИ
+   =========================== */
+
+/* Грид‑сетка с двумя колонками и вертикальным выравниванием */
+.landing-grid {
+    display: grid;
+    gap: 28px;
+    align-items: center;
+}
+
+/* Прямая раскладка: левая колонка чуть шире */
+.two-columns {
+    grid-template-columns: 1.1fr 0.9fr;
+}
+
+/* Перевёрнутая раскладка: правая колонка шире */
+.two-columns.reversed {
+    grid-template-columns: 0.9fr 1.1fr;
+}
+
+/* Изображения в колонке растягиваются на всю ячейку, минимум 320px */
+.landing-image-block img {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(18, 38, 63, 0.12);
+}
+
+/* Заголовок в текстовой карточке */
+.landing-card h2 {
+    font-size: 32px;
+    margin-bottom: 14px;
+}
+
+/* Список с кастомными маркерами */
+.custom-list {
+    margin: 0;
+    padding-left: 20px;
+}
+
+/* ===========================
+   "ЦЕЛИ ПРОЕКТА" – БЛОКИ С НОМЕРАМИ
+   =========================== */
+
+/* Сетка для карточек преимуществ */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+/* Карточка с номером – скрытое переполнение для декора */
+.feature-card {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Большой полупрозрачный номер */
+.feature-number {
+    font-size: 42px;
+    font-weight: bold;
+    color: rgba(31, 60, 136, 0.12);
+    margin-bottom: 8px;
+}
+
+/* ===========================
+   ОБЗОР МОДУЛЕЙ
+   =========================== */
+
+/* Сетка карточек модулей */
+.modules-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+}
+
+/* Заголовок карточки модуля */
+.module-overview-card h3 {
+    margin-bottom: 12px;
+}
+
+/* ===========================
+   CALL‑TO‑ACTION (призыв к действию)
+   =========================== */
+
+/* Карточка с выравниванием по центру */
+.cta-card {
+    text-align: center;
+    padding: 36px;
+}
+
+/* Контейнер для кнопок внутри CTA */
+.cta-actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+/* ===========================
+   СТРАНИЦЫ: КУРСЫ, МОДУЛИ, ПРОФИЛЬ
+   =========================== */
+
+/* Общий отступ для hero‑блоков страниц */
+.page-hero,
+.module-hero,
+.profile-hero {
+    margin-top: 28px;
+    margin-bottom: 26px;
+}
+
+/* Карточка‑hero (например, на странице курсов) */
+.page-hero-card {
+    text-align: center;
+    padding: 34px;
+}
+
+/* Сетка категорий на странице курсов */
+.categories-grid {
+    display: grid;
+    gap: 28px;
+}
+
+/* Карточка одной категории */
+.category-card {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(18, 38, 63, 0.08);
+}
+
+/* Изображение категории – фиксированная высота */
+.category-image img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+/* Описание категории */
+.category-content {
+    padding: 24px;
+}
+
+/* Заголовок категории */
+.category-content h2 {
+    margin-top: 0;
+    font-size: 30px;
+}
+
+/* Список модулей внутри категории */
+.category-modules {
+    margin-top: 20px;
+    display: grid;
+    gap: 16px;
+}
+
+/* Мини‑карточка модуля */
+.mini-module-card {
+    background: #f7f9fd;
+    border: 1px solid #e2e8f4;
+    border-radius: 14px;
+    padding: 18px;
+}
+
+/* Серый текст "пока нет модулей" */
+.empty-text {
+    color: #667085;
+}
+
+/* ===========================
+   БАННЕР МОДУЛЯ
+   =========================== */
+
+/* Обёртка с фоновым изображением */
+.module-hero-banner {
+    min-height: 360px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(18, 38, 63, 0.14);
+}
+
+/* Затемняющая подложка */
+.module-hero-overlay {
+    min-height: 360px;
+    background: linear-gradient(90deg, rgba(9, 24, 64, 0.78), rgba(9, 24, 64, 0.36));
+    display: flex;
+    align-items: end;            /* текст прижат к низу */
+}
+
+/* Текст на баннере */
+.module-hero-content {
+    color: #fff;
+    padding: 34px;
+    max-width: 760px;
+}
+
+/* Заголовок модуля */
+.module-hero-content h1 {
+    font-size: 42px;
+    margin: 0 0 10px;
+}
+
+/* Метка категории (например, «Память») */
+.module-label {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border-radius: 999px;
+    padding: 8px 14px;
+    margin-bottom: 14px;
+}
+
+/* ===========================
+   ПРОГРАММА МОДУЛЯ (СПИСОК ЗАДАНИЙ)
+   =========================== */
+
+/* Вертикальный список карточек заданий */
+.task-program-list {
+    display: grid;
+    gap: 18px;
+}
+
+/* Карточка одного задания в модуле */
+.program-task-card {
+    display: grid;
+    grid-template-columns: 76px 1fr;  /* кружок с номером + описание */
+    gap: 18px;
+    align-items: start;
+    background: #f8faff;
+    border: 1px solid #e1e8f5;
+    border-radius: 16px;
+    padding: 20px;
+}
+
+/* Круглый номер задания */
+.program-task-number {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #1f3c88;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Мета‑информация: уровень, награда */
+.program-task-meta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 10px 0 14px;
+    color: #44506a;
+    font-size: 14px;
+}
+
+/* ===========================
+   ПРОФИЛЬ ПОЛЬЗОВАТЕЛЯ
+   =========================== */
+
+/* Карточка‑hero в профиле */
+.profile-hero-card {
+    background: linear-gradient(135deg, #1f3c88, #4a73d8);
+    color: #fff;
+    border-radius: 22px;
+    padding: 32px;
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    box-shadow: 0 12px 30px rgba(18, 38, 63, 0.14);
+}
+
+/* Аватар – круг с инициалом */
+.profile-avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+/* Имя пользователя */
+.profile-main-info h1 {
+    margin: 0 0 10px;
+    font-size: 34px;
+}
+
+/* Подзаголовок */
+.profile-subtitle {
+    margin: 0 0 14px;
+    opacity: 0.92;
+}
+
+/* Бэйджи (роль, nickname) */
+.profile-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.profile-badge {
+    background: rgba(255,255,255,0.14);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+}
+
+/* Сетка статистических карточек */
+.profile-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+/* Выравнивание по центру */
+.profile-stat-card {
+    text-align: center;
+}
+
+/* Крупное число (монеты, попытки) */
+.profile-stat-value {
+    font-size: 40px;
+    font-weight: bold;
+    color: #1f3c88;
+    margin: 10px 0;
+}
+
+/* Более мелкий вариант для email */
+.profile-stat-small {
+    font-size: 18px;
+    font-weight: bold;
+    color: #1f3c88;
+    margin: 10px 0;
+    word-break: break-word;
+}
+
+/* Информационная плитка (имя, фамилия, email) */
+.profile-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.profile-info-item {
+    background: #f7f9fd;
+    border: 1px solid #e2e8f4;
+    border-radius: 14px;
+    padding: 16px;
+}
+
+/* Подпись в информационной плитке */
+.profile-info-item span {
+    display: block;
+    color: #667085;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+/* ===========================
+   СПИСОК ПОПЫТОК
+   =========================== */
+
+.attempts-list {
+    display: grid;
+    gap: 16px;
+}
+
+/* Одна попытка */
+.attempt-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 18px;
+    border: 1px solid #e2e8f4;
+    border-radius: 14px;
+    background: #f8faff;
+    flex-wrap: wrap;
+}
+
+.attempt-item h3 {
+    margin: 0 0 8px;
+}
+
+/* Правая часть попытки – монеты и статус */
+.attempt-item-right {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-end;
+}
+
+/* Бэйдж с заработанными монетами */
+.attempt-coins {
+    background: #e9f4ea;
+    color: #1d6c36;
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-weight: bold;
+}
+
+/* Статус попытки */
+.attempt-status {
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Успешная попытка */
+.status-success {
+    background: #e7f7ea;
+    color: #1f6f39;
+}
+
+/* Попытка с ошибками */
+.status-warning {
+    background: #fff0da;
+    color: #9a6200;
+}
+
+/* ===========================
+   КАРТОЧКА ЗАДАНИЯ (на странице тренировки)
+   =========================== */
+
+.task-item {
+    border: 1px solid #dbe2ef;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 16px;
+    background: #fafcff;
+}
+
+.task-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+/* Успешное выполнение */
+.task-success {
+    border-color: #8fd19e;
+    background: #eefaf1;
+}
+
+/* Ошибка */
+.task-error {
+    border-color: #e7a3a3;
+    background: #fff3f3;
+}
+
+/* ===========================
+   ТИПОГРАФИКА
+   =========================== */
+
+pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* Утилитарный класс для отступа сверху */
+.mt-12 {
+    margin-top: 12px;
+}
+
+/* ===========================
+   АДАПТИВНОСТЬ (MAX‑WIDTH 900px)
+   =========================== */
+
+@media (max-width: 900px) {
+    /* Двухколоночные макеты становятся одноколоночными */
+    .two-columns,
+    .two-columns.reversed {
+        grid-template-columns: 1fr;
+    }
+
+    .slide-content {
+        padding: 0 26px;
+    }
+
+    .slide-content h1,
+    .slide-content h2 {
+        font-size: 32px;
+    }
+
+    .module-hero-content h1 {
+        font-size: 32px;
+    }
+
+    .profile-hero-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .program-task-card {
+        grid-template-columns: 1fr;    /* номер над описанием */
+    }
+
+    .program-task-number {
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+    }
+
+    .attempt-item-right {
+        align-items: flex-start;
+    }
+}
+
+/* ===========================
+   АДАПТИВНОСТЬ (MAX‑WIDTH 640px)
+   =========================== */
+
+@media (max-width: 640px) {
+    .slider {
+        height: 420px;              /* уменьшаем высоту слайдера */
+    }
+
+    .slide-content h1,
+    .slide-content h2 {
+        font-size: 26px;
+    }
+
+    .slide-content p {
+        font-size: 16px;
+    }
+
+    .section-heading h2,
+    .landing-card h2,
+    .category-content h2 {
+        font-size: 26px;
+    }
+
+    .module-hero-banner,
+    .module-hero-overlay {
+        min-height: 280px;
+    }
+}
+
+/* ===========================
+   ТАБЛИЦЫ (админка)
+   =========================== */
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.admin-table th {
+    background: #1f3c88;
+    color: #fff;
+    padding: 12px;
+    text-align: left;
+}
+
+.admin-table td {
+    border-bottom: 1px solid #e2e8f4;
+    padding: 12px;
+}
+
+.admin-table tr:hover {
+    background: #f8faff;            /* подсветка строки при наведении */
+}
+
+/* ===========================
+   СТИЛИЗАЦИЯ SELECT
+   =========================== */
+
+/* Убираем стандартный браузерный вид */
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-color: #f0f4ff;
+    border: 1px solid #cbd5e0;
+    border-radius: 20px;
+    padding: 10px 36px 10px 16px;
+    font-size: 15px;
+    color: #1a202c;
+    cursor: pointer;
+    /* Кастомная стрелка в виде SVG */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+select:hover {
+    background-color: #e2e8f0;
+    border-color: #a0aec0;
+}
+
+select:focus {
+    outline: none;
+    border-color: #1f3c88;
+    box-shadow: 0 0 0 3px rgba(31, 60, 136, 0.2);
+}
+
+/* Убираем стандартную стрелку в IE */
+select::-ms-expand {
+    display: none;
+}
+
+/* Стили для длинных текстов внутри опций */
+select option {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ===========================
+   ИКОНКА МОНЕТ
+   =========================== */
+
+.coin-icon {
+    display: inline;
+    width: auto;
+    height: 1.2em;            /* масштабируется вместе с текстом */
+    vertical-align: middle;
+    margin-left: 4px;
+}
+
+/* ===========================
+   ЭЛЕМЕНТ <details> / <summary>
+   =========================== */
+
+details {
+    margin-bottom: 20px;
+}
+
+details summary {
+    padding: 10px;
+    background: #f0f4ff;
+    border-radius: 10px;
+}
+
+/* ===========================
+   УЛУЧШЕННЫЕ КНОПКИ СЛАЙДЕРА
+   =========================== */
+
+.slider-btn {
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.slider-btn:hover {
+    background: rgba(255,255,255,0.35);
+    transform: translateY(-50%) scale(1.08);   /* небольшое увеличение */
+}
+
+.slider-btn:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
